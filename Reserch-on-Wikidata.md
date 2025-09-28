@@ -36,9 +36,6 @@ This system makes it easy to ask questions like:
     
 - “Which cities are in Germany?”
       
-
-Wikidata **knows exactly which entity you mean**, so you don’t have to worry about ambiguous names.
-
 ---
 
 ## **Why Wikidata is Useful**
