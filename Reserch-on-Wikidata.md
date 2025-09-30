@@ -41,18 +41,18 @@ This system makes it easy to ask questions like:
 ## **Why Wikidata is Useful**
 
 - **Everything’s linked**: People, places, paintings, events—they’re all connected.
-- 
+ 
 - **Centralized and consistent**: One source of truth across Wikipedia, Wikimedia Commons, and other projects.
     
-- **Open and free**: Perfect for research, apps, or experiments.
-    
+- **Open and free**
+
 - **Multilingual**: Same data, many languages.
 
 ---
 
 ## **Testing the Wikidata Query Service**
 
-Wikidata isn’t just a database—you can **ask it questions** using SPARQL. Think SQL, but for knowledge graphs.
+Wikidata isn’t just a database, you can **ask it questions** using SPARQL. Think SQL, but for knowledge graphs.
 ### **Example Query: Leonardo da Vinci Paintings**
 
 Let’s find some paintings by Leonardo da Vinci:
