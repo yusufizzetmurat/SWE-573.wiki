@@ -2,7 +2,7 @@
 
 ## **What is Git?**
 
-Git is a **version control system (VCS)* basically software for tracking changes, managing versions, and keeping your files organized. What sets Git apart is that, unlike older VCS tools like CVS, which track changes **file by file**, Git tracks changes **at the data level**.
+Git is a **version control system (VCS)** basically software for tracking changes, managing versions, and keeping your files organized. What sets Git apart is that, unlike older VCS tools like CVS, which track changes **file by file**, Git tracks changes **at the data level**.
 
 It keeps track of edits, stages them, and once you’re ready, commits them into the hidden .git repository. This gives you a permanent record of your project’s history.
 
