@@ -1,8 +1,4 @@
-# Requirement Elicitation Questions for The Hive
-
 This page lists the questions used during the requirement elicitation phase to understand user needs and expectations for The Hive.
-
-## Questions
 
 1. **Can you describe your ideal vision for Hive?**  
 What kinds of problems should it solve for people in their everyday exchanges and community life?
