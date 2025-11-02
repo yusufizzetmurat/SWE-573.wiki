@@ -531,3 +531,8 @@ The system will have two primary types of users: **Community Members** and **
 ### Appendix A: Storyboards
 
 This section will contain the visual storyboards created in parellel with the SRS, based on personas created in section 2.3.
+
+The storyboards is made available in Figma:
+https://run-fifth-89781545.figma.site/
+
+
