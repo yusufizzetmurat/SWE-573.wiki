@@ -249,11 +249,23 @@ The system will have two primary types of users: **Community Members** and **
         
     - **Stability:** High
     
-- **REQ-TB-008 ** After a service is completed, and upon receiving confirmation from **both** the Provider and the Receiver, the system shall release the provisioned hours (from REQ-TB-007) and transfer them to the Provider's TimeBank balance.
+- **REQ-TB-008 ** After a service's scheduled time, the system shall prompt both users to confirm the outcome. Each user must select one of two options: (a) "Service Completed Successfully" or (b) "Report an Issue."
 	- **Priority:** Must Have
 		
 	- **Stability:** High
-- 
+
+ **REQ-TB-009 (NEW):** If a user selects "Report an Issue" (from REQ-TB-008), they shall be given an option to specify "My partner did not show up."
+    
+    - **Priority:** Must Have
+        
+    - **Stability:** High
+        
+- **REQ-TB-010 (NEW):** If a "no-show" is reported (REQ-TB-009), the system shall **pause** the provisioned TimeBank transfer and **forward the report** to the Admin Panel (per REQ-ADM-002) for dispute resolution.
+    
+    - **Priority:** Must Have
+        
+    - **Stability:** High
+
 
 #### 3.1.3 Service Management (REQ-SRV)
 
@@ -384,6 +396,18 @@ The system will have two primary types of users: **Community Members** and **
     - **Priority:** Should Have
         
     - **Stability:** High
+
+- **REQ-ADM-007: ** An administrator, after reviewing a "no-show" dispute (from REQ-TB-010), shall have the ability to either (a) cancel the TimeBank transfer or (b) complete the transfer.
+    
+    - **Priority:** Must Have
+        
+    - **Stability:** High
+        
+- **REQ-ADM-008:** If an administrator confirms a "no-show" report as valid, they shall apply a "Karma" penalty (per REQ-REP-006) to the user who did not show up. This penalty is not publicly displayed but will reduce the user's total Karma score.
+    
+    - **Priority:** Should Have
+        
+    - **Stability:** High
         
 
 #### 3.1.6 Community Forums (REQ-FRM)
@@ -406,7 +430,95 @@ The system will have two primary types of users: **Community Members** and **
         
     - **Stability:** High
         
+#### 3.1.7 Reputation, Karma & Badges (REQ-REP)
 
+- **REQ-REP-001:** The system shall provide a post-service feedback mechanism, which is made available to _both_ the Provider and Receiver _after_ a service is successfully confirmed by both parties (per REQ-TB-008).
+    
+    - **Priority:** Should Have
+        
+    - **Stability:** High
+        
+- **REQ-REP-002:** The post-service feedback mechanism **must not** allow for free-text comments or numerical scores (e.g., 1-5 stars).
+    
+    - **Priority:** Must Have
+        
+    - **Stability:** High
+        
+- **REQ-REP-003:** The feedback mechanism shall allow a user to grant "Positive Reps" to the other party based on a pre-defined list of positive traits: **"Punctual," "Helpful,"** and **"Kindness."**
+    
+    - **Priority:** Should Have
+        
+    - **Stability:** High
+        
+- **REQ-REP-004:** The system shall tally these Positive Reps and display the totals publicly on a user's profile (e.g., "Punctual: 14", "Helpful: 11", "Kindness: 19").
+    
+    - **Priority:** Should Have
+        
+    - **Stability:** High
+        
+- **REQ-REP-005:** The system shall implement a "Karma" score for each user. This score is a single, positive numerical value.
+    
+    - **Priority:** Should Have
+        
+    - **Stability:** High
+        
+- **REQ-REP-006:** The Karma score shall be increased for positive community actions (e.g., `+1` for each completed service, `+5` for earning a new badge).
+    
+    - **Priority:** Should Have
+        
+    - **Stability:** Low
+        
+- **REQ-REP-007:** The system shall grant users "Badges" for achieving specific milestones (e.g., "First Service Completed," "10 Services Offered," "Kindness Contributor [25 'Kindness' reps]").
+    
+    - **Priority:** Should Have
+        
+    - **Stability:** Low
+        
+- **REQ-REP-008:** The public-facing user profile page **must not** display any negative feedback, negative scores, or "no-show" reports. It shall only display the positive Karma score, Badges, and Positive Rep tallies.
+    
+    - **Priority:** Must Have
+        
+    - **Stability:** High
+
+### 3.1.8 Notification System (REQ-NOT)
+
+- **REQ-NOT-001:** The system shall provide a centralized in-app notification center for each user.
+    
+    - **Priority:** Must Have
+        
+    - **Stability:** High
+        
+- **REQ-NOT-002:** The system shall generate a real-time notification for a user when they receive:
+    
+    - (a) A new chat message (per REQ-NEG-006).
+        
+    - (b) A new expression of interest ("Handshake" request) in one of their "Offers."
+        
+    - (c) A confirmation that their "Handshake" request was accepted or denied by a provider.
+        
+    - (d) A service cancellation notice (per REQ-NEG-005).
+        
+    - (e) A prompt to confirm service completion (per REQ-TB-008).
+        
+    - (f) A prompt to leave "Positive Reps" (per REQ-REP-001).
+        
+    - (g) An administrative action (e.g., a formal warning per REQ-ADM-003).
+        
+    - **Priority:** Must Have
+        
+    - **Stability:** High
+        
+- **REQ-NOT-003:** The system shall generate a "Service Reminder" notification 24 hours _before_ a confirmed, scheduled service (for both the Provider and Receiver).
+    
+    - **Priority:** Should Have
+        
+    - **Stability:** High
+        
+- **REQ-NOT-004:** The system shall manage "read" and "unread" states for all notifications.
+    
+    - **Priority:** Must Have
+        
+    - **Stability:** High
 ---
 
 ### 3.2 Non-Functional Requirements (REQ-NF)
@@ -525,6 +637,31 @@ The system will have two primary types of users: **Community Members** and **
     - **Priority:** Must Have
         
     - **Stability:** High
+
+**REQ-IF-UI-007:** The **Top Navigation Bar** must include a "Notification" icon (e.g., a "bell").
+    
+    - **Priority:** Must Have
+        
+    - **Stability:** High
+        
+- **REQ-IF-UI-008:** The notification icon shall display a visual badge or count indicating the number of "unread" notifications.
+    
+    - **Priority:** Must Have
+        
+    - **Stability:** High
+        
+- **REQ-IF-UI-009:** Clicking the notification icon shall display a dropdown panel or "flyout" menu listing recent notifications, sorted by date (newest first).
+    
+    - **Priority:** Must Have
+        
+    - **Stability:** High
+        
+- **REQ-IF-UI-010:** Notifications listed in the dropdown shall be clickable, navigating the user to the relevant context (e.g., the specific chat, the service detail page, the confirmation modal).
+    
+    - **Priority:** Should Have
+        
+    - **Stability:** High
+
 
 ## Appendices
 
