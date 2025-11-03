@@ -1,4 +1,3 @@
------
 ## 1\. Introduction
 
 This document defines the RESTful API for The Hive platform. The API serves as the contract between the frontend web application and the backend server.
