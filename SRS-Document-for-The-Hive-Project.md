@@ -186,8 +186,16 @@ The system will have two primary types of users: **Community Members** and **
         
     - **Stability:** High
         
-- **REQ-USR-003:** The system shall allow a user to edit their own profile page content (e.g., bio, availability).
+- **REQ-USR-003:** The system shall allow a user to edit their own profile page content. This editable content **must** include:
+
+- (a) A profile picture (avatar).
     
+- (b) A profile header image (banner).
+    
+- (c) A "Bio" text section.
+    
+- (d) General availability (e.g., "Evenings," "Weekends").
+
     - **Priority:** Must Have
         
     - **Stability:** High
