@@ -680,4 +680,9 @@ This section will contain the visual storyboards created in parellel with the SR
 The storyboards is made available in Figma:
 https://run-fifth-89781545.figma.site/
 
+### Appendix B: Mockup
+
+The mockup for the project is available here:
+https://notion-chunk-32286748.figma.site
+
 
