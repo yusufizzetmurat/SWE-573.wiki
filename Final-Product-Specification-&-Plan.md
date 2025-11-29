@@ -1,3 +1,18 @@
+Priority | Issue Title | Dependency
+-- | -- | --
+P0 | Refactor Architecture to Service Layer | None (Blocker)
+P0 | Database Migration (PostGIS + Chat Types) | None (Blocker)
+P1 | Context-Aware Public Chat (Lobbies) | Refactoring
+P1 | Advanced Search & Wikidata | Database Migration
+P1 | Comments & Review System | Database Migration
+P2 | User Profile Media & Aggregated Reviews | Comments System
+P2 | Community Forum | None
+P3 | Gamification & Ranking | Comments System
+P3 | Admin & Moderation Tools | Auth System
+P4 | E2E Testing & Production Config | All Features
+
+
+
 ## 1. System Overview
 The Hive is a TimeBanking platform facilitating non-commercial service exchange. The final release extends the MVP with geospatial discovery, community-trust features, and a layered architecture to support concurrent communication flows.
 
