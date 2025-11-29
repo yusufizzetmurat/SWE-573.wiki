@@ -27,4 +27,4 @@ Also, here is the list of all paintings created by Leonardo da Vinci with known 
 | Madonna Litta | Hermitage Museum |
 | Adoration of the Magi | Uffizi Gallery |
 
-(How do I know this? Look at the [Wikidata Research](https://github.com/yusufizzetmurat/SWE-573/wiki/Reserch-on-Wikidata)
+(How do I know this? Look at the [Wikidata Research](https://github.com/yusufizzetmurat/SWE-573/wiki/Research-on-Wikidata))
