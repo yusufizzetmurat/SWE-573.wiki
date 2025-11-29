@@ -9,12 +9,13 @@ The project utilizes Docker Compose to manage containers (backend-1, frontend-1,
 To set up the development environment, clone the GitHub repository and run 'make build' to or use Docker Compose commands. Keeping migration scripts separate made it easier to identify and resolve issues. The “make build” and “make demo” commands do the following:
 
 `docker compose build`
- ###`#Start all services`
+ # `#Start all services`
 `docker compose up -d`
- ###`#Run migrations`
+ # `#Run migrations`
 `docker compose exec backend python manage.py migrate`
- ###`#Create demo data`
+ # `#Create demo data`
 `docker compose exec backend bash -c "cd /code && DJANGO_SETTINGS_MODULE=hive_project.settings python setup_demo.py"`
+
 ## 2. Use of AI  
 I utilized AI tools extensively in this project, both to save time and to learn faster. I created mockups with Figma Make, then used those files with my backend and API. I initially built the backend and API manually, but as deadlines tightened, I reviewed the codebase with the help of multiple AI tools to ensure that the frontend, backend, and API worked together seamlessly. I learned to use AI tools like Cursor and checked the code they made. I utilized various separate tools to review AI-written code, created documentation, and tracked AI-generated code to maintain high quality with Playwright MCP, E2E, and unit tests. Using AI tools while learning about them helped me understand both the code and the tools; however, it required careful review and testing to maintain quality.  
 ## 3. Demo Presentation  
