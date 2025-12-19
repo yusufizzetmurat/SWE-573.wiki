@@ -1,12 +1,3 @@
-# Software Requirements Specification
-## The Hive
-
-**SWE573 Software Development Practice**
-**Boğaziçi University, Fall 2025**
-**Yusuf İzzet Murat**
-
----
-
 ## 1. Introduction
 
 ### 1.1 Purpose
@@ -44,13 +35,6 @@ Core components:
 | Private DM | Direct message channel for handshake negotiation |
 | Hot Score | Ranking formula: (PositiveRep − NegativeRep + Comments) / (Hours + 2)^1.5 |
 
-### 1.4 References
-
-- IEEE Std 830-1998
-- SWE573 Course Materials
-- Wikidata: https://www.wikidata.org
-
----
 
 ## 2. Overall Description
 
@@ -323,28 +307,6 @@ Core components:
 | IF02 | Tag caching | Should |
 | IF03 | Leaflet maps with CartoDB tiles | Must |
 | IF04 | PostGIS for geospatial queries | Must |
-
----
-
-## 6. Summary
-
-| Category | Count |
-|----------|-------|
-| User Management | 10 |
-| TimeBank | 10 |
-| Service Management | 12 |
-| Search | 7 |
-| Handshake | 10 |
-| Communication | 8 |
-| Comments | 6 |
-| Reputation | 7 |
-| Gamification | 6 |
-| Administration | 9 |
-| Forum | 6 |
-| Notifications | 6 |
-| Non-Functional | 27 |
-| External Interfaces | 4 |
-| **Total** | **128** |
 
 ---
 
