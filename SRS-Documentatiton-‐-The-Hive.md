@@ -1,688 +1,391 @@
+# Software Requirements Specification
+## The Hive
+
+**SWE573 Software Development Practice**
+**Boğaziçi University, Fall 2025**
+**Yusuf İzzet Murat**
+
+---
+
 ## 1. Introduction
 
 ### 1.1 Purpose
 
-This Software Requirements Specification (SRS) document defines the complete functional and non-functional requirements for "The Hive," a community-oriented service exchange platform. 
-The purpose of this document is to provide a unified source of truth for all stakeholders and it will serve as the guiding document for the design, implementation, and verification (testing) of the system, ensuring that the final product meets all specified constraints and objectives.
+This document defines the functional and non-functional requirements for The Hive. It serves as the reference for design, implementation, and testing.
 
 ### 1.2 Scope
 
-This project, "The Hive," is a web-based, open-source platform designed to facilitate the exchange of non-commercial, unordinary services within a community. It is a virtual public space built on a culture of mutual support.
+The Hive is a web platform for exchanging non-commercial services within a community. The system replaces money with time. One hour of any service equals one TimeBank hour.
 
-The system's core philosophy is to value all contributions equally. To achieve this, it will replace monetary currency with a "TimeBank" system, where one hour of any service equals one TimeBank hour.
+Core components:
 
-The core components to be built include:
+- User and profile management
+- Service map for posting and discovering Offers and Needs
+- TimeBank system for managing balances
+- Handshake protocol for service negotiation
+- Wikidata integration for semantic tagging
+- Geospatial discovery with PostGIS
+- Public lobbies and private messaging
+- Community forum
+- Admin panel for moderation
 
-- A **User and Profile Management** system with a focus on building trust.
-    
-- A **Service Map** for posting and discovering "Gives" and "Takes," using generalized locations for safety.
-    
-- A **TimeBank Economic System** to manage user balances, credit new users, and enforce reciprocity.
-    
-- A **Service Negotiation ("Handshake") Protocol** to allow providers to manage and accept service requests and direct messaging.
-    
-- A **Semantic Tagging** system, which must integrate with **Wikidata**, for categorizing services.
-    
-- A **Community Forum** for discussion and collaboration.
-    
-- An **Admin Panel** for community oversight, moderation, and dispute resolution.
-    
+### 1.3 Glossary
 
-### 1.3 Definitions, Acronyms, and Abbreviations (Glossary)
+| Term | Definition |
+|------|------------|
+| Offer | A service a user is willing to provide |
+| Need | A service a user is requesting |
+| Provider | The user delivering a service |
+| Receiver | The user receiving a service |
+| Handshake | The agreement protocol between provider and receiver |
+| TimeBank | The platform's time currency. One hour equals one hour. |
+| Escrow | Hours locked when a handshake is accepted, held until completion |
+| Public Lobby | A chat room attached to a service for community questions |
+| Private DM | Direct message channel for handshake negotiation |
+| Hot Score | Ranking formula: (PositiveRep − NegativeRep + Comments) / (Hours + 2)^1.5 |
 
-This subsection provides the definitions of terms, acronyms, and abbreviations used throughout this document.
-
-| Term          | Definition                                                                                                                |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **Admin**     | A privileged user with access to the Admin Panel, responsible for moderation and system oversight.                        |
-| **GDPR**      | General Data Protection Regulation. A legal constraint on data privacy and handling.                                      |
-| **Handshake** | The protocol of agreement for a service. A Provider "accepts" a Receiver's interest, confirming the exchange.             |
-| **Give**      | A service posted by a user (Provider) that they are willing to give to the community.                                     |
-| **Take**      | A service posted by a user (Receiver) that they are requesting from the community.                                        |
-| **Provider**  | A user who is offering a service.                                                                                         |
-| **Receiver**  | A user who is receiving a service.                                                                                        |
-| **The Hive**  | The official name of the platform being specified in this document.                                                       |
-| **TimeBank**  | The platform's internal currency. 1 TimeBank Hour = 1 hour of any service.                                                |
-| **Wikidata**  | A collaboratively edited knowledge base hosted by the Wikimedia Foundation. A mandatory integration for semantic tagging. |
 ### 1.4 References
 
-- IEEE Std 830-1998, _Recommended Practice for Software Requirements Specifications_.
-    
-- SWE573 Course Notes and Instructor clarifications.
-    
-- Wikidata Knowledge Base: [https://www.wikidata.org](https://www.wikidata.org/)
-    
-- Inspirational Platforms: Zumbara, Zaman Kumbarası.
-    
+- IEEE Std 830-1998
+- SWE573 Course Materials
+- Wikidata: https://www.wikidata.org
+
+---
 
 ## 2. Overall Description
 
 ### 2.1 Product Functions
 
-The system will provide the following high-level functions:
+1. User registration, authentication, profile editing
+2. TimeBank balance tracking, escrow, transfers
+3. Service creation with location, duration, tags
+4. Geospatial search and semantic filtering
+5. Public lobbies, private negotiation, forum
+6. Reputation through verified reviews, karma, achievements
+7. Moderation tools for reports and disputes
 
-1. **User Registration & Profile Management:** Allow users to create and manage secure, trust-building profiles.
-    
-2. **TimeBank Management:** Automatically manage user TimeBank balances, including initial deposits, transfers upon service completion, and enforcement of economic rules (e.g., the 10-hour cap).
-    
-3. **Service Publication:** Allow users to post "Gives" and "Takes" with details like duration, location type (online/in-person), and availability.
-    
-4. **Service Discovery & Search:** Allow users to search and filter services using semantic tags from Wikidata.
-    
-5. **Service Negotiation:** Facilitate the "handshake" protocol, allowing providers to accept or deny requests.
-    
-6. **Community Moderation:** Provide an Admin Panel for handling reports, issuing warnings, and managing content.
-    
-7. **Community Discussion:** Host forums for users to engage in community-building conversations.
-    
+### 2.2 User Classes
 
-### 2.3 User Characteristics (Personas)
+**Community Member:** Posts services, completes exchanges, builds reputation.
 
-The system will have two primary types of users: **Community Members** and **Administrators**. The following personas are defined to guide development and solidify requirements, as per the course guidelines.
+**Administrator:** Reviews reports, resolves disputes, manages content.
 
-#### Persona 1: Elif (Community Member)
+### 2.3 Constraints
 
-- **Bio:** Elif is a 28-year-old freelance graphic designer living in a moderately-sized apartment complex. She works from home and often feels disconnected from her local community. She is skilled in digital arts but also loves to cook traditional recipes. She is cautious about privacy and online safety.
-    
-- **Goals & Needs:**
-    
-    - Wants to meet neighbors and feel more connected.
-        
-    - Wants help with a practical task: her new 3-D printer is not setting up correctly.
-        
-    - Wants to share her skills in a way that isn't commercial. She'd love to teach a small "Introduction to Logo Design" workshop or simply share her "famous" family recipe for _manti_ (Turkish dumplings).
-        
-    - **Expected Behavior:** Elif registers and receives her 1 free hour. She is hesitant to post a "Need" first. Instead, she posts an "Offer": "Cooking a favorite family dish (manti)," with a duration of 3 hours, for 2 people. She tags it with `cooking` (from Wikidata). She gets two requests and "handshakes" with both. After the service, her balance becomes `1 + 3 = 4` hours. Now feeling more comfortable, she posts a "Wants": "Help with setting up and learning 3-D printing" for 1 hour.
-        
+| ID | Constraint |
+|----|------------|
+| C01 | Backend built with Django using Service Layer Pattern |
+| C02 | PostgreSQL with PostGIS for geospatial queries |
+| C03 | Redis for WebSocket messaging and caching |
+| C04 | Docker containerization required |
+| C05 | Semantic tags from Wikidata API |
+| C06 | No exact addresses shown for in-person services |
 
-#### Persona 2: Mehmet (Community Member / Future Moderator)
+### 2.4 Assumptions
 
-- **Bio:** Mehmet is a 65-year-old retired high school teacher. He has lived in the same neighborhood for 40 years and is a well-known community figure. He has plenty of free time and a strong sense of civic duty. He is patient, fair, and technically competent.
-    
-- **Goals & Needs:**
-    
-    - Wants to remain active and contribute his life experience.
-        
-    - He can "Offer" services like "Reading stories with children" or "Mentoring on public speaking."
-        
-    - He is very concerned with community safety and fairness, ensuring that no one is exploited.
-        
-    - **Expected Behavior:** Mehmet joins and actively uses the platform, both offering and receiving services. He sees a post that seems like a commercial advertisement, which violates the community guidelines. He uses the "Report" function to flag the post. Because of his active and fair participation, the community (or initial admin) eventually grants him **Administrator** privileges. As an Admin, he logs into the Admin Panel, reviews the report, agrees it's a violation, and "hides" the post, sending a formal warning to the user who posted it.
-    
-#### Persona 3: Cem (Community Member)
-
-- **Bio:** Cem is a 21-year-old university student studying sociology. He's an introvert and finds it difficult to meet new people. He just moved into a new flat and is curious about his neighborhood's history. His main hobby is chess, but he has no one to play with.
-    
-- **Goals & Needs:**
-    
-    - He wants to find people with shared niche interests (chess, local history).
-        
-    - He feels his own knowledge is "academic" and isn't sure how it could be a "service."
-        
-    - His immediate **"Need"** is to find a **"Chess Partner"** for a casual game. This isn't "work" for the provider; it's a shared, enjoyable activity.
-        
-    - His **"Offer"** is related to his studies: he can **"Help with genealogical research (family trees)"** for people who want to know more about their local family history.
-        
-- **Expected Behavior:**
-    
-     Cem signs up after seeing a poster at his university library. He receives his **1 free hour**.
-     He is hesitant to post first. He browses the "Offers" but doesn't see anything he needs immediately.  He decides to post a "Need": **"Looking for a casual chess partner (any skill level)"** for 1 hour, tagged `games`, `strategy`, `companionship`. Mehmet (Persona 2), who also enjoys chess, sees the post and "handshakes." They meet at a local park, play a game, and have a good conversation. Cem's balance becomes **0 hours**. The transaction was successful, and he enjoyed the interaction. Feeling more confident, he decides to post an "Offer" based on his skills: **"Introduction to local genealogical research,"** for 1 hour, tagged `history`, `research`, `storytelling`. Elif (Persona 1), who is curious about her family's past, accepts the offer. Cem spends an hour showing her how to use online archives. Cem's balance is now **1 hour**. He has successfully exchanged a "service" that is purely knowledge-based and aligns with the platform's "unordinary" and "community-oriented" goals.
-### 2.4 Constraints
-
-- **C-01 (Technical Stack):** The backend system **must** be built using either Java (Spring Boot) or Python (Django).
-    
-- **C-02 (Database):** The database **must** be a relational database, specifically MySQL or PostgreSQL.
-    
-- **C-03 (Deployment):** The entire application **must** be containerized using Docker and be deployable.
-    
-- **C-04 (Semantic Tags):** The semantic tagging feature **must** integrate with and use tags from the **Wikidata**knowledge base.
-    
-- **C-05 (Legal):** The system **must** be **GDPR compliant**, especially regarding user data handling, privacy, and the right to be forgotten.
-    
-- **C-06 (Privacy):** For in-person services, the system **must not** display pinpoint or exact user locations on the map.
-
-### 2.5 Assumptions and Dependencies
-
-- **A-01:** Users have stable internet access and a modern web browser.
-    
-- **A-02:** The external Wikidata API is available, reliable, and its terms of service permit this type of integration.
-    
-- **A-03:** Users are expected to act in good faith. The moderation system is designed as a safety net, not as the primary mode of interaction.
-    
-- **A-04:** The value of all services is equal (1 hour = 1 TimeBank hour), and the community will adopt this philosophy.
-
-## 3.0 Specific Requirements
-
-- **Importance (Priority):**
-    
-    - **Must Have:** Essential for the Nov 11th demo and final product. The system is considered a failure if this is not met.
-        
-    - **Should Have:** Important functionality that is not essential for the initial demo but is required for the final product.
-        
-    - **Could Have:** A desirable feature or enhancement that may be implemented if time allows.
-        
-- **Stability:**
-    
-    - **High:** The requirement is fully understood and is not expected to change.
-        
-    - **Low:** The requirement is still under discussion and may be modified.
-        
+- Users have modern browsers and stable internet
+- Wikidata API remains available
+- Users act in good faith
+- Community accepts equal time valuation
 
 ---
 
-### 3.1 Functional Requirements (REQ-FN)
+## 3. Functional Requirements
 
-#### 3.1.1 User & Profile Management (REQ-USR)
+### 3.1 User Management
 
-- **REQ-USR-001:** The system shall allow a new user to register for an account.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-USR-002:** The system shall provide each user with a personal profile page.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-USR-003:** The system shall allow a user to edit their own profile page content. This editable content **must** include:
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| USR01 | User registration with email and password | Must |
+| USR02 | JWT authentication with refresh tokens | Must |
+| USR03 | Profile editing: bio, avatar, banner | Must |
+| USR04 | View other users' public profiles | Must |
+| USR05 | Report users or services to admins | Must |
+| USR06 | Account lockout after 5 failed logins | Must |
+| USR07 | Portfolio images (up to 5) | Should |
+| USR08 | Video intro URL | Should |
+| USR09 | Featured achievement on profile | Could |
+| USR10 | Toggle transaction history visibility | Should |
 
-- (a) A profile picture (avatar).
-    
-- (b) A profile header image (banner).
-    
-- (c) A "Bio" text section.
-    
-- (d) General availability (e.g., "Evenings," "Weekends").
+### 3.2 TimeBank
 
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-USR-004:** The system shall allow any user to view the profile page of any other user to build trust.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-USR-005:** The system shall provide a "Report" mechanism for a user to report another user or a service post to the administrators.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| TB01 | New users start with 3 hours | Must |
+| TB02 | Users above 10 hours cannot post new Offers | Must |
+| TB03 | Users above 10 hours can still receive services | Must |
+| TB04 | Posting block lifts when balance drops to 10 or below | Must |
+| TB05 | Hours are escrowed when handshake is approved | Must |
+| TB06 | Hours transfer when both parties confirm completion | Must |
+| TB07 | Hours refund on cancellation | Must |
+| TB08 | All transactions logged in history | Must |
+| TB09 | Minimum balance of negative 10 hours enforced by database | Must |
+| TB10 | Hours adjustable during completion | Should |
 
-#### 3.1.2 TimeBank & Economy (REQ-TB)
+### 3.3 Service Management
 
-- **REQ-TB-001:** The system shall credit a new user's TimeBank account with a starting balance of **1 (one) hour** upon successful registration.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-TB-002:** The system shall provide an incentive for a new user to complete their first _offered_ service.
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
-        
-- **REQ-TB-003:** The system shall implement a mandatory reciprocity rule. If a user's TimeBank balance is **greater than 10 (ten) hours**, the system shall **block** that user from posting any _new_ service offers.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-TB-004:** The system shall **allow** a user whose balance is `> 10` hours to continue _receiving_ services.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-TB-005:** The block from REQ-TB-003 shall be automatically removed when the user's TimeBank balance drops to 10 hours or less.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-TB-006:** The system shall **not** prevent a user from _completing_ an already-agreed-upon service, even if the resulting payment would push their balance above 10 hours.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-TB-007:** Upon a successful "Handshake" for a service, the system shall **provision**(escrow) the service's specified hour cost from the Receiver's TimeBank balance. This amount will be temporarily held by the system and will not be available for the Receiver to spend.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-    
-- **REQ-TB-008 ** After a service's scheduled time, the system shall prompt both users to confirm the outcome. Each user must select one of two options: (a) "Service Completed Successfully" or (b) "Report an Issue."
-	- **Priority:** Must Have
-		
-	- **Stability:** High
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| SRV01 | Post Offer services | Must |
+| SRV02 | Post Need services | Must |
+| SRV03 | Required fields: title, description, duration, location type | Must |
+| SRV04 | Wikidata semantic tags | Must |
+| SRV05 | Browse and search active services | Must |
+| SRV06 | Generalized location on map, no exact addresses | Must |
+| SRV07 | One-Time or Recurrent schedule types | Must |
+| SRV08 | Max participants setting | Must |
+| SRV09 | Filter by type, tags, location, distance | Must |
+| SRV10 | Interactive map with pins | Should |
+| SRV11 | Limit of 50 pending requests per service | Must |
+| SRV12 | Attached images | Could |
 
- **REQ-TB-009 (NEW):** If a user selects "Report an Issue" (from REQ-TB-008), they shall be given an option to specify "My partner did not show up."
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-TB-010 (NEW):** If a "no-show" is reported (REQ-TB-009), the system shall **pause** the provisioned TimeBank transfer and **forward the report** to the Admin Panel (per REQ-ADM-002) for dispute resolution.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
+### 3.4 Search and Discovery
 
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| SRC01 | Geospatial filtering by distance using PostGIS | Must |
+| SRC02 | Semantic tagging via Wikidata | Must |
+| SRC03 | Filter by Offer or Need | Must |
+| SRC04 | Distance radius slider | Should |
+| SRC05 | Text search across title, description, tags | Must |
+| SRC06 | Strategy Pattern for filter composition | Should |
+| SRC07 | Tag caching to reduce API calls | Should |
 
-#### 3.1.3 Service Management (REQ-SRV)
+### 3.5 Handshake Protocol
 
-- **REQ-SRV-001:** The system shall allow a user to post a new "Service Offer."
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-SRV-002:** The system shall allow a user to post a new "Service Want."
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-SRV-003:** When posting a service (Offer or Want), the system shall require the user to specify: title, description, duration, location type (Online/In-Person), availability, number of participants, and at least one semantic tag.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-SRV-004:** The system shall **mandate** the use of semantic tags from **Wikidata** for all service posts.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-SRV-005:** The system shall allow users to browse and search for all active "Service Offers" and "Service Wants."
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-SRV-006:** For in-person services, the system shall display a generalized location on a map and **must not** display a pinpoint or exact address.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| NEG01 | Express interest creates a handshake | Must |
+| NEG02 | Provider sees all interested users | Must |
+| NEG03 | Private chat activates on interest | Must |
+| NEG04 | Provider initiates with location, duration, time | Must |
+| NEG05 | Receiver can approve, request changes, or decline | Must |
+| NEG06 | Both confirm completion for transfer | Must |
+| NEG07 | Provider can cancel, triggering refund | Must |
+| NEG08 | Schedule conflict detection | Should |
+| NEG09 | Report issues like no-show | Must |
+| NEG10 | Reported handshakes pause for admin review | Must |
 
-- REQ-SRV-007 :** The system shall allow a service provider to define a detailed schedule when posting an "Offer." This must include options for:
+### 3.6 Communication
 
-- (a) A **one-time** event (specific date and time).
-    
-- (b) A **recurrent** event (e.g., "Every Monday at 19:00," "Every Saturday").
-    
-- **Priority:** Must Have
-    
-- **Stability:** High
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| COM01 | Private DM per handshake | Must |
+| COM02 | Public chat lobbies on services | Should |
+| COM03 | ChatRoom model with type field | Should |
+| COM04 | WebSocket messaging via Django Channels | Must |
+| COM05 | Messages saved to database | Must |
+| COM06 | HTML sanitization | Must |
+| COM07 | 5000 character limit | Should |
+| COM08 | Separate forum for general discussion | Should |
 
-#### 3.1.4 Service Negotiation (REQ-NEG)
+### 3.7 Comments and Reviews
 
-- **REQ-NEG-001:** The system shall allow a user (the "receiver") to express interest in a "Service Offer."
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-NEG-002:** The system shall allow the "provider" of the service offer to view all interested users.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-NEG-003:** The system shall allow the "provider" to "Accept" or "Deny" each interested user, forming a "handshake."
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-NEG-004:** The system shall allow the "provider" to accept a different number of users than originally specified in the offer.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-NEG-005:** The system shall provide a mechanism for the "provider" to cancel an accepted service and automatically notify all "handshaken" users.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-    
-- **REQ-NEG-006:** The system shall provide a secure, real-time chat mechanism. This chat shall become active between a Provider and a Receiver when the Receiver expresses interest in an offer, allowing them to negotiate details (like exact time and availability) _before_ a final "Handshake" is confirmed.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-NEG-007:** The system shall perform a schedule-conflict check. The system must prevent a user from confirming a "Handshake" for a service if its scheduled time (from REQ-SRV-007) conflicts with another service for which they already have a confirmed "Handshake."
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| CMT01 | Comments attached to services | Must |
+| CMT02 | Single level threading | Should |
+| CMT03 | Two states: inquiry (public) and review (post-transaction) | Must |
+| CMT04 | Reviews linked to completed handshake | Must |
+| CMT05 | Only participants can leave verified reviews | Must |
+| CMT06 | Soft delete for moderation | Should |
 
-#### 3.1.5 Administration & Moderation (REQ-ADM)
+### 3.8 Reputation
 
-- **REQ-ADM-001:** The system shall provide an "Admin Panel" accessible only to users with administrator privileges.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-ADM-002:** The Admin Panel shall display a queue of all user reports (from REQ-USR-005) for review.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-ADM-003:** An administrator shall have the ability to issue a formal "Warning" to a user.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-ADM-004:** An administrator shall have the ability to change the visibility of any service post.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-ADM-005:** An administrator shall have the ability to suspend or ban a user's account.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-ADM-006:** The system shall host a static, viewable "Community Guideline" document.
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| REP01 | Feedback available after completion | Must |
+| REP02 | Categorical traits, not star ratings | Must |
+| REP03 | Positive traits: Punctual, Helpful, Kind | Must |
+| REP04 | Negative traits: Late, Unhelpful, Rude (internal) | Should |
+| REP05 | Trait counts shown on profile | Must |
+| REP06 | Profile aggregates all verified reviews | Must |
+| REP07 | Public profile shows only positive reputation | Must |
 
-- **REQ-ADM-007: ** An administrator, after reviewing a "no-show" dispute (from REQ-TB-010), shall have the ability to either (a) cancel the TimeBank transfer or (b) complete the transfer.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-ADM-008:** If an administrator confirms a "no-show" report as valid, they shall apply a "Karma" penalty (per REQ-REP-006) to the user who did not show up. This penalty is not publicly displayed but will reduce the user's total Karma score.
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
-        
+### 3.9 Gamification
 
-#### 3.1.6 Community Forums (REQ-FRM)
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| GAM01 | Karma score | Should |
+| GAM02 | Badges for milestones | Should |
+| GAM03 | Achievement progress visible to user | Should |
+| GAM04 | Hidden achievements | Could |
+| GAM05 | Hot score ranking algorithm | Should |
+| GAM06 | Sort services by hot score | Should |
 
-- **REQ-FRM-001:** The system shall provide a Community Forum for users.
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
-        
-- **REQ-FRM-002:** The forum shall be organized into different categories (e.g., General Discussion, Project Collaboration, Storytelling).
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** Low
-        
-- **REQ-FRM-003:** Users shall be able to create new topics and post replies within the forums.
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
-        
-#### 3.1.7 Reputation, Karma & Badges (REQ-REP)
+### 3.10 Administration
 
-- **REQ-REP-001:** The system shall provide a post-service feedback mechanism, which is made available to _both_ the Provider and Receiver _after_ a service is successfully confirmed by both parties (per REQ-TB-008).
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
-        
-- **REQ-REP-002:** The post-service feedback mechanism **must not** allow for free-text comments or numerical scores (e.g., 1-5 stars).
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-REP-003:** The feedback mechanism shall allow a user to grant "Positive Reps" to the other party based on a pre-defined list of positive traits: **"Punctual," "Helpful,"** and **"Kindness."**
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
-        
-- **REQ-REP-004:** The system shall tally these Positive Reps and display the totals publicly on a user's profile (e.g., "Punctual: 14", "Helpful: 11", "Kindness: 19").
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
-        
-- **REQ-REP-005:** The system shall implement a "Karma" score for each user. This score is a single, positive numerical value.
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
-        
-- **REQ-REP-006:** The Karma score shall be increased for positive community actions (e.g., `+1` for each completed service, `+5` for earning a new badge).
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** Low
-        
-- **REQ-REP-007:** The system shall grant users "Badges" for achieving specific milestones (e.g., "First Service Completed," "10 Services Offered," "Kindness Contributor [25 'Kindness' reps]").
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** Low
-        
-- **REQ-REP-008:** The public-facing user profile page **must not** display any negative feedback, negative scores, or "no-show" reports. It shall only display the positive Karma score, Badges, and Positive Rep tallies.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| ADM01 | Admin panel restricted to admin role | Must |
+| ADM02 | Report queue | Must |
+| ADM03 | Resolve or dismiss reports | Must |
+| ADM04 | Hide or show services | Must |
+| ADM05 | Pause disputed handshakes | Must |
+| ADM06 | Complete or cancel paused transfers | Must |
+| ADM07 | Ban users | Must |
+| ADM08 | Notifications to affected users | Must |
+| ADM09 | Reports linked to transaction ID | Should |
 
-### 3.1.8 Notification System (REQ-NOT)
+### 3.11 Forum
 
-- **REQ-NOT-001:** The system shall provide a centralized in-app notification center for each user.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-NOT-002:** The system shall generate a real-time notification for a user when they receive:
-    
-    - (a) A new chat message (per REQ-NEG-006).
-        
-    - (b) A new expression of interest ("Handshake" request) in one of their "Offers."
-        
-    - (c) A confirmation that their "Handshake" request was accepted or denied by a provider.
-        
-    - (d) A service cancellation notice (per REQ-NEG-005).
-        
-    - (e) A prompt to confirm service completion (per REQ-TB-008).
-        
-    - (f) A prompt to leave "Positive Reps" (per REQ-REP-001).
-        
-    - (g) An administrative action (e.g., a formal warning per REQ-ADM-003).
-        
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-NOT-003:** The system shall generate a "Service Reminder" notification 24 hours _before_ a confirmed, scheduled service (for both the Provider and Receiver).
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
-        
-- **REQ-NOT-004:** The system shall manage "read" and "unread" states for all notifications.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| FRM01 | Forum section | Should |
+| FRM02 | Categories | Should |
+| FRM03 | Create topics | Should |
+| FRM04 | Post replies | Should |
+| FRM05 | Pin topics | Could |
+| FRM06 | Lock topics | Could |
+
+### 3.12 Notifications
+
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| NOT01 | Notification center | Must |
+| NOT02 | Notifications for messages, interest, status changes, cancellations, completions, feedback, admin actions | Must |
+| NOT03 | Bell icon with unread count | Must |
+| NOT04 | Dropdown with recent notifications | Must |
+| NOT05 | Click to navigate to context | Should |
+| NOT06 | Read and unread states | Must |
+
 ---
 
-### 3.2 Non-Functional Requirements (REQ-NF)
+## 4. Non-Functional Requirements
 
-#### 3.2.1 Privacy (REQ-NF-PRV)
+### 4.1 Privacy
 
-- **REQ-NF-PRV-001:** The system **must** be **GDPR compliant**. All user data must be handled in accordance with GDPR principles, including user consent, data minimization, and the right to be forgotten.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-NF-PRV-002:** The system **must not** store or display precise, pinpoint GPS coordinates or street addresses for in-person services. All map locations must be generalized (e.g., to a neighborhood or radius) to protect user safety.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-NF-PRV-003:** All user profile information, except for the user's chosen display name and bio, must be private by default (e.g., email address, registration date).
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| PRV01 | No exact locations for in-person services | Must |
+| PRV02 | Email not publicly visible | Must |
+| PRV03 | User controls transaction history visibility | Should |
 
-#### 3.2.2 Security (REQ-NF-SEC)
+### 4.2 Security
 
-- **REQ-NF-SEC-001:** All user passwords must be stored in a hashed and salted format.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-NF-SEC-002:** All web traffic must be encrypted using HTTPS (SSL/TLS).
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-NF-SEC-003:** The system must be protected against common web vulnerabilities, including SQL Injection, Cross-Site Scripting (XSS), and Cross-Site Request Forgery (CSRF).
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** Low
-        
-- **REQ-NF-SEC-004:** Access to the Admin Panel (REQ-ADM-001) must be strictly limited to users with the "Administrator" role.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| SEC01 | Hashed passwords | Must |
+| SEC02 | HTTPS in production | Must |
+| SEC03 | SQL injection protection via ORM | Must |
+| SEC04 | XSS protection | Must |
+| SEC05 | CSRF protection | Must |
+| SEC06 | Rate limiting | Must |
+| SEC07 | Admin panel restricted | Must |
+| SEC08 | JWT with refresh rotation | Must |
+| SEC09 | Account lockout | Must |
+| SEC10 | Chat message sanitization | Must |
 
-#### 3.2.3 Performance (REQ-NF-PER)
+### 4.3 Performance
 
-- **REQ-NF-PER-001:** The Service Map, including all service pins, shall load in under 3 seconds on a standard broadband connection.
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
-        
-- **REQ-NF-PER-002:** The backend API shall respond to all standard requests (e.g., view profile, post service) in under 800 milliseconds.
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
-        
-- **REQ-NF-PER-003:** The system database shall be indexed appropriately to ensure fast query times for searching services by semantic tags.
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
-        
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| PER01 | API response under 500ms | Should |
+| PER02 | WebSocket latency under 100ms | Should |
+| PER03 | Indexed queries for tags and location | Should |
+| PER04 | Redis caching | Should |
 
-#### 3.2.4 Usability (REQ-NF-USA)
+### 4.4 Architecture
 
-- **REQ-NF-USA-001:** The user interface shall be clear, intuitive, and accessible to users with varying levels of technical literacy.
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
-        
-- **REQ-NF-USA-002:** The "Handshake" process (accepting/denying offers) shall be visually distinct and provide clear confirmation feedback to both users.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| ARC01 | Service Layer Pattern | Must |
+| ARC02 | HandshakeService for transaction logic | Must |
+| ARC03 | SearchEngine with Strategy Pattern | Should |
+| ARC04 | Abstracted cache utilities | Should |
+
+### 4.5 Deployment
+
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| DEP01 | Docker containerization | Must |
+| DEP02 | Docker Compose for local dev | Must |
+| DEP03 | Production compose with Nginx and Daphne | Should |
+| DEP04 | Health check endpoint | Should |
+| DEP05 | Volume persistence for uploads | Should |
+
+### 4.6 Testing
+
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| TST01 | Unit tests for business logic | Must |
+| TST02 | Integration tests for API | Must |
+| TST03 | Frontend component tests | Should |
+| TST04 | E2E tests for full user journey | Must |
+
 ---
 
-### 3.3 Interface Requirements
+## 5. External Interfaces
 
-#### 3.3.1 External Interface Requirements (REQ-IF-EXT)
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| IF01 | Wikidata API for tag search | Must |
+| IF02 | Tag caching | Should |
+| IF03 | Leaflet maps with CartoDB tiles | Must |
+| IF04 | PostGIS for geospatial queries | Must |
 
-- **REQ-IF-EXT-001:** The system **must** interface with the **Wikidata API**.
-    
-- **REQ-IF-EXT-002:** The system shall use the Wikidata API to fetch semantic tags for users to add to their service posts.
-    
-- **REQ-IF-EXT-003:** The system shall cache common Wikidata tags locally to improve performance and reduce external API calls.
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
-             
+---
 
-#### 3.3.3 User Interface (UI) Requirements (REQ-IF-UI)
+## 6. Summary
 
-- **REQ-IF-UI-001:** The UI shall provide a primary "Map View" that displays service "Offers" and "Wants" as interactive pins.
-    
-- **REQ-IF-UI-002:** The UI shall provide a "Forum View" for accessing the Community Forums.
-    
-- **REQ-IF-UI-003:** The UI shall provide a "Profile View" for viewing and editing user profiles.
-    
-- **REQ-IF-UI-004:** The UI shall provide an "Admin Panel View" that is only visible and accessible to Administrator-role users.
-    
-- **REQ-IF-UI-005:** The UI must have a clear and persistent notification system to alert users of "Handshake" requests, confirmations, and cancellations.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
+| Category | Count |
+|----------|-------|
+| User Management | 10 |
+| TimeBank | 10 |
+| Service Management | 12 |
+| Search | 7 |
+| Handshake | 10 |
+| Communication | 8 |
+| Comments | 6 |
+| Reputation | 7 |
+| Gamification | 6 |
+| Administration | 9 |
+| Forum | 6 |
+| Notifications | 6 |
+| Non-Functional | 27 |
+| External Interfaces | 4 |
+| **Total** | **128** |
 
-**REQ-IF-UI-007:** The **Top Navigation Bar** must include a "Notification" icon (e.g., a "bell").
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-IF-UI-008:** The notification icon shall display a visual badge or count indicating the number of "unread" notifications.
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-IF-UI-009:** Clicking the notification icon shall display a dropdown panel or "flyout" menu listing recent notifications, sorted by date (newest first).
-    
-    - **Priority:** Must Have
-        
-    - **Stability:** High
-        
-- **REQ-IF-UI-010:** Notifications listed in the dropdown shall be clickable, navigating the user to the relevant context (e.g., the specific chat, the service detail page, the confirmation modal).
-    
-    - **Priority:** Should Have
-        
-    - **Stability:** High
+---
 
+## Appendix A: Tech Stack
 
-## Appendices
+| Layer | Technology |
+|-------|------------|
+| Frontend | React 18, TypeScript, Vite, TailwindCSS, Radix UI |
+| Backend | Django 5.2, Django REST Framework, Django Channels |
+| Database | PostgreSQL 15 with PostGIS |
+| Cache | Redis 7 |
+| Maps | Leaflet, CartoDB |
+| Auth | Simple JWT |
+| Server | Nginx, Daphne |
+| Containers | Docker, Docker Compose |
+| Testing | pytest, Vitest, Playwright |
 
-### Appendix A: Storyboards
+---
 
-This section will contain the visual storyboards created in parellel with the SRS, based on personas created in section 2.3.
+## Appendix B: Key Data Entities
 
-The storyboards is made available in Figma:
-https://run-fifth-89781545.figma.site/
+| Entity | Description |
+|--------|-------------|
+| User | Account with balance, karma, role, profile media |
+| Service | Offer or Need with location, duration, tags, hot score |
+| Handshake | Agreement between users with status and confirmation flags |
+| ChatMessage | Private message within a handshake |
+| ChatRoom | Public lobby with type and related service |
+| Comment | Attached to service, can be inquiry or verified review |
+| ReputationRep | Positive feedback with trait flags |
+| NegativeRep | Internal negative feedback |
+| TransactionHistory | Audit log of all balance changes |
+| Report | User or service report with status |
+| ForumCategory | Forum organization |
+| ForumTopic | Discussion thread |
+| ForumPost | Reply within a topic |
 
-### Appendix B: Mockup
+---
 
-The mockup for the project is available here:
-https://notion-chunk-32286748.figma.site
+## Appendix C: Mockups
 
+Figma Storyboards: https://run-fifth-89781545.figma.site/
 
+Figma Mockups: https://notion-chunk-32286748.figma.site
