@@ -1,6 +1,57 @@
 Welcome to SWE 573: Software Development Practice wiki!
 
-In this wiki, you can find the research notes and documentation for the repository.
+# The Hive: Project Dashboard
+
+Welcome to the official Wiki for **The Hive** (SWE-573). This dashboard serves as the central hub for all project documentation, deployment links, research and design artifacts.
+
+---
+
+## 🚀 Quick Access (Demo & Release)
+
+| Resource | Description | Link |
+| :--- | :--- | :--- |
+| **Live Deployment** | Access the running application. | [🔗 **Open The Hive**](https://thehivedemo.duckdns.org/) |
+| **Video Demo** | A walkthrough of features. | [▶️ **Watch Video**](https://tinyurl.com/thehivevideo) |
+| **Current Release** | Latest tag (v0.9). | [📦 **View v0.9**](https://github.com/yusufizzetmurat/SWE-573/releases/tag/v0.9) |
+| **Source Code** | Main GitHub Repository. | [💻 **Go to Repo**](https://github.com/yusufizzetmurat/SWE-573) |
+
+---
+
+## 📚 Documentation & Specifications
+
+| Artifact | Type | Link |
+| :--- | :--- | :--- |
+| **SRS Document** | Requirements & Specs | [📄 SRS Documentation](https://github.com/yusufizzetmurat/SWE-573/wiki/SRS-Documentatiton) |
+| **API Design** | Endpoints & Usage | [🔌 API Documentation](https://github.com/yusufizzetmurat/SWE-573/wiki/API-Design) |
+| **Database Schema** | Data Models | [🗄️ Database Schema](https://github.com/yusufizzetmurat/SWE-573/wiki/Database-Schema) |
+| **Testing Guide** | QA & Test Coverage | [🧪 Testing Info](https://github.com/yusufizzetmurat/SWE-573/blob/main/docs/testing/README.md) |
+| **Project README** | General Overview | [ℹ️ README.md](https://github.com/yusufizzetmurat/SWE-573/README.md) |
+
+---
+
+## 🎨 Design Assets (Figma)
+
+| Asset | Description | Link |
+| :--- | :--- | :--- |
+| **Storyboards** | User flows and scenarios. | [🖌️ View Storyboards](https://run-fifth-89781545.figma.site) |
+| **Mockups** | High-fidelity UI designs. | [📱 View Mockups](https://notion-chunk-32286748.figma.site) |
+
+---
+
+## 👥 Project Team
+
+| Role | Name | Email |
+| :--- | :--- | :--- |
+| **Moderator** | -- | `moderator@demo.com` |
+| **Member** | Ayşe Kaya | `ayse@demo.com` |
+| **Member** | Burak Kurt | `burak@demo.com` |
+| **Member** | Can Şahin | `can@demo.com` |
+| **Member** | Cem Demir | `cem@demo.com` |
+| **Member** | Deniz Aydın | `deniz@demo.com` |
+| **Member** | Elif Yılmaz | `elif@demo.com` |
+| **Member** | Mehmet Özkan | `mehmet@demo.com` |
+| **Member** | Zeynep Arslan | `zeynep@demo.com` |
+
 
 Also, here is the list of all paintings created by Leonardo da Vinci with known locations:
 
