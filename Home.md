@@ -14,7 +14,7 @@ Welcome to the official Wiki for **The Hive** (SWE-573). This dashboard serves a
 | **Video Demo** | A walkthrough of features. | [▶️ **Watch Video**](https://tinyurl.com/thehivevideo) |
 | **Current Release** | Latest tag (v0.9). | [📦 **View v0.9**](https://github.com/yusufizzetmurat/SWE-573/releases/tag/v0.9) |
 | **Source Code** | Main GitHub Repository. | [💻 **Go to Repo**](https://github.com/yusufizzetmurat/SWE-573) |
-| **Final Report** | Final Report | [📎 **Go to Report**](https://github.com/yusufizzetmurat/SWE-573/blob/main/deliverables/Swe573%20Fall%202025%20-%20Final%20Project%20Report%20-%20Yusuf%20%C4%B0zzet%20Murat.pdf|
+| **Final Report** | Final Report | [📎 **Go to Report**](https://github.com/yusufizzetmurat/SWE-573/blob/main/deliverables/Swe573%20Fall%202025%20-%20Final%20Project%20Report%20-%20Yusuf%20%C4%B0zzet%20Murat.pdf) |
 
 ---
 
